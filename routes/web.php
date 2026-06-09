@@ -1,20 +1,16 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\JurusanController;
+use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\MatakuliahController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/mahasiswa/export-csv',   [MahasiswaController::class, 'exportCsv'])->name('mahasiswa.exportCsv');
+Route::get('/mahasiswa/export-pdf',   [MahasiswaController::class, 'exportPdf'])->name('mahasiswa.exportPdf');
+Route::get('/mahasiswa/export-excel', [MahasiswaController::class, 'exportExcel'])->name('mahasiswa.exportExcel');
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::resource('matakuliah', MatakuliahController::class);
+Route::resource('mahasiswa', MahasiswaController::class);
+Route::resource('jurusan', JurusanController::class);
 
-Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-});
-
-require __DIR__.'/auth.php';
+Route::redirect('/', '/mahasiswa');

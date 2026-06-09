@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('matakuliah', function (Blueprint $table) {
             $table->id();
+            $table->string('kode_mk');
+            $table->string('nama_mk');
+            $table->integer('sks');
+            $table->foreignId('id_jurusan')->constrained('jurusan')->onDelete('cascade');
             $table->timestamps();
         });
     }
